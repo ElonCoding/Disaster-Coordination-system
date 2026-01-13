@@ -1,0 +1,44 @@
+{
+  "name": "disaster-coordination-platform",
+  "version": "1.0.0",
+  "description": "Comprehensive disaster coordination platform for India",
+  "private": true,
+  "workspaces": [
+    "backend/*",
+    "frontend/*"
+  ],
+  "scripts": {
+    "dev": "docker-compose up -d",
+    "dev:logs": "docker-compose logs -f",
+    "stop": "docker-compose down",
+    "clean": "docker-compose down -v",
+    "build": "docker-compose build",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "migrate": "docker-compose exec postgres psql -U dcp_user -d disaster_coordination -f /docker-entrypoint-initdb.d/init.sql",
+    "seed": "node scripts/seed-database.js",
+    "setup": "npm install && npm run build && npm run migrate && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ndma-india/disaster-coordination-platform.git"
+  },
+  "keywords": [
+    "disaster-management",
+    "emergency-response",
+    "india",
+    "gis",
+    "real-time",
+    "coordination"
+  ],
+  "author": "National Disaster Management Authority, India",
+  "license": "GOVERNMENT-INDIA"
+}
